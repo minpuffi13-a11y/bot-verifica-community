@@ -9,6 +9,30 @@ const {
 
 require("dotenv").config();
 
+
+// ======================
+// SERVER HTTP PER RENDER
+// ======================
+
+const http = require("http");
+
+const PORT = process.env.PORT || 10000;
+
+http.createServer((req, res) => {
+    res.writeHead(200, {
+        "Content-Type": "text/plain"
+    });
+
+    res.end("Bot online");
+}).listen(PORT, "0.0.0.0", () => {
+    console.log(`🌐 Porta aperta: ${PORT}`);
+});
+
+
+// ======================
+// CLIENT DISCORD
+// ======================
+
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
@@ -21,7 +45,11 @@ const CANALE_VERIFICA = "1533676266098524260";
 const RUOLO_VERIFICATO = "1533678097872715786";
 
 
-client.once("ready", async () => {
+// ======================
+// BOT ONLINE
+// ======================
+
+client.once("clientReady", async () => {
 
     console.log(`✅ Bot online: ${client.user.tag}`);
 
@@ -56,14 +84,20 @@ client.once("ready", async () => {
         components: [row]
     });
 
+
     console.log("✅ Pannello verifica inviato");
+
 });
 
 
+// ======================
+// VERIFICA PULSANTE
+// ======================
 
 client.on("interactionCreate", async interaction => {
 
     if (!interaction.isButton()) return;
+
 
     if (interaction.customId === "verifica") {
 
@@ -99,5 +133,9 @@ client.on("interactionCreate", async interaction => {
 
 });
 
+
+// ======================
+// LOGIN
+// ======================
 
 client.login(process.env.TOKEN);
